@@ -1,0 +1,635 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="description" content="منصة تفاعلية لتعلم الحاسب وتكنولوجيا المعلومات للصف الأول الثانوي" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css" />
+  <title>رحلتي الرقمية | حاسب أولى ثانوي</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+  <div id="app">
+    <!-- Sidebar / Mobile Nav -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand" role="banner">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">رحلتي الرقمية</div>
+          <div class="brand-sub">حاسب أولى ثانوي</div>
+        </div>
+      </div>
+
+      <div class="student-card" id="sidebarStudent">
+        <div class="student-avatar" id="sidebarAvatar" aria-hidden="true">؟</div>
+        <div class="student-meta">
+          <div class="student-name" id="sidebarName">طالب جديد</div>
+          <div class="student-points"><span id="sidebarPoints">0</span> نقطة</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="التنقل الرئيسي">
+        <button class="nav-item active" data-route="home">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>
+          <span>الرئيسية</span>
+        </button>
+        <button class="nav-item" data-route="lessons">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20"/></svg></span>
+          <span>الدروس</span>
+        </button>
+        <button class="nav-item" data-route="tests">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l2 2 4-4"/><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg></span>
+          <span>الاختبارات</span>
+        </button>
+        <button class="nav-item" data-route="progress">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 16l4-6 4 3 5-8"/></svg></span>
+          <span>تقدّمي</span>
+        </button>
+        <button class="nav-item" data-route="help">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.8 2.8 0 0 1 5.1 1.5c0 1.8-2.1 2.2-2.1 4"/><circle cx="12" cy="17" r=".8" fill="currentColor"/></svg></span>
+          <span>المساعدة</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item small" id="toggleThemeBtn" aria-pressed="false">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 1 0 9.8 9.8Z"/></svg></span>
+          <span>الوضع الليلي</span>
+        </button>
+        <button class="nav-item small danger-text" id="logoutBtn">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span>
+          <span>تغيير الطالب</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="topbar-title-wrap">
+          <div class="topbar-breadcrumb" id="breadcrumb">الرئيسية</div>
+          <h1 class="topbar-title" id="pageTitle">أهلًا بيك في رحلتك الرقمية</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="teacher-brand" id="teacherBrandBtn" type="button"
+                  aria-label="إشراف المعلم عبدالرحمن"
+                  title="إشراف المعلم">
+            <span class="teacher-brand-label">إشراف المعلم</span>
+            <span class="teacher-brand-name">عبدالرحمن</span>
+            <span class="teacher-brand-progress" aria-hidden="true"></span>
+          </button>
+          <div class="streak-pill" title="سلسلة التعلم">
+            <span aria-hidden="true">🔥</span>
+            <span id="streakCount">0</span>
+            <span class="streak-label">يوم</span>
+          </div>
+          <button class="icon-btn" id="notifBtn" aria-label="رسالة تشجيع" title="رسالة تشجيع">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.8l6.5-.9L12 3z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="global-progress" aria-label="نسبة التقدم العامة">
+        <div class="global-progress-bar"><div class="global-progress-fill" id="globalProgressFill" style="width:0%"></div></div>
+        <span class="global-progress-text" id="globalProgressText">0%</span>
+      </div>
+
+      <main id="main" class="content" tabindex="-1">
+        <!-- HOME -->
+        <section id="page-home" class="page active">
+          <div class="hero card">
+            <div class="hero-text">
+              <p class="eyebrow">الصف الأول الثانوي • مادة الحاسب وتكنولوجيا المعلومات</p>
+              <h2 class="hero-title">تعلّم، اسمع، وطبّق بإيدك 👋</h2>
+              <p class="hero-desc">منصة بتشرح لك الدرس بطريقة سهلة، تسمع الشرح بصوت واضح، وتجرّب بنفسك. كل خطوة بتقرّبك من الفهم.</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" id="resumeBtn">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="6,4 20,12 6,20" fill="currentColor" stroke="none"/></svg>
+                  <span id="resumeBtnText">ابدأ أول درس</span>
+                </button>
+                <button class="btn btn-soft" id="goLessonsBtn">استعرض الدروس</button>
+              </div>
+              <div class="hero-stats">
+                <div class="mini-stat"><span class="mini-stat-num" id="statCompleted">0</span><span class="mini-stat-label">درس مكتمل</span></div>
+                <div class="mini-stat"><span class="mini-stat-num" id="statPoints">0</span><span class="mini-stat-label">نقطة</span></div>
+                <div class="mini-stat"><span class="mini-stat-num" id="statBadges">0</span><span class="mini-stat-label">شارة</span></div>
+              </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="hero-orb orb-a"></div>
+              <div class="hero-orb orb-b"></div>
+              <div class="hero-illustration">
+                <div class="illus-screen">
+                  <div class="illus-bar"><span></span><span></span><span></span></div>
+                  <div class="illus-body">
+                    <div class="illus-line w80"></div>
+                    <div class="illus-line w60"></div>
+                    <div class="illus-line w70"></div>
+                    <div class="illus-play"><svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><polygon points="7,4 21,12 7,20"/></svg></div>
+                    <div class="illus-chips"><span>فهم</span><span>تطبيق</span><span>نجاح</span></div>
+                  </div>
+                </div>
+                <div class="illus-float f1">💡</div>
+                <div class="illus-float f2">🎧</div>
+                <div class="illus-float f3">⭐</div>
+              </div>
+            </div>
+          </div>
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">دروسك</h2>
+              <p class="section-sub">اختر درس وابدأ رحلة الفهم خطوة بخطوة.</p>
+            </div>
+            <div class="search-wrap">
+              <label class="sr-only" for="lessonSearch">ابحث عن درس</label>
+              <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input id="lessonSearch" class="search-input" type="search" placeholder="ابحث عن درس أو كلمة..." />
+            </div>
+          </div>
+
+          <div class="filters" id="unitFilters" aria-label="تصفية حسب الوحدة">
+            <button class="filter-chip active" data-filter="all">الكل</button>
+          </div>
+
+          <div class="lessons-grid" id="lessonsGrid">
+            <!-- lesson cards injected by JS -->
+          </div>
+        </section>
+
+        <!-- LESSON DETAIL -->
+        <section id="page-lesson" class="page">
+          <button class="back-link" id="backToLessons">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            <span>رجوع للدروس</span>
+          </button>
+
+          <div class="lesson-hero card" id="lessonHero">
+            <div class="lesson-hero-top">
+              <div>
+                <p class="eyebrow" id="lessonUnit"></p>
+                <h2 class="lesson-title" id="lessonTitle"></h2>
+                <p class="lesson-summary" id="lessonSummary"></p>
+              </div>
+              <div class="lesson-hero-badge">
+                <div class="lesson-icon" id="lessonIcon">💡</div>
+                <div class="lesson-meta-pills">
+                  <span class="pill" id="lessonMinutes"></span>
+                  <span class="pill success" id="lessonStatusPill">جديد</span>
+                </div>
+              </div>
+            </div>
+            <div class="lesson-art" id="lessonArt" aria-hidden="true"></div>
+            <div class="lesson-objectives">
+              <h3>هتتعلم إيه في الدرس ده؟</h3>
+              <ul id="lessonObjectives"></ul>
+            </div>
+          </div>
+
+          <div class="lesson-tabs" role="tablist" aria-label="أقسام الدرس">
+            <button class="tab active" role="tab" aria-selected="true" data-tab="learn">الشرح</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="activity">التطبيق العملي</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="quiz">اختبر نفسك</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="summary">الملخص</button>
+          </div>
+
+          <!-- LEARN TAB -->
+          <div class="tab-panel active" id="tab-learn">
+            <div class="card media-card">
+              <div class="audio-head">
+                <div class="audio-head-right">
+                  <div class="audio-icon" aria-hidden="true">🎬</div>
+                  <div>
+                    <h3>فيديو موشن جرافيك للدرس</h3>
+                    <p class="muted small">شرح متحرك بصوت "عبدالرحمن" التعليقي من Darijat — شغّله أو حمّله على جهازك.</p>
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn btn-soft small-btn" id="motionPlayBtn">▶️ شغّل الفيديو</button>
+                  <button class="btn btn-ghost small-btn" id="motionDownloadBtn">⬇️ تحميل الفيديو</button>
+                </div>
+              </div>
+              <div class="motion-frame-wrap">
+                <canvas id="motionCanvas" width="1280" height="720" aria-label="فيديو موشن جرافيك للدرس"></canvas>
+                <div class="motion-overlay" id="motionOverlay">اضغط «شغّل الفيديو» عشان تشاهد الشرح المتحرك</div>
+                <div class="motion-progress"><span id="motionProgressFill"></span></div>
+              </div>
+            </div>
+
+            <div class="card audio-card">
+              <div class="audio-head">
+                <div class="audio-head-right">
+                  <div class="audio-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M19 5a8 8 0 0 1 0 14"/></svg></div>
+                  <div>
+                    <h3>اسمع الشرح</h3>
+                    <p class="muted small">صوت "عبدالرحمن" (عامية مصرية) من Darijat — ملف صوت حقيقي محفوظ جوه الموقع لكل درس.</p>
+                  </div>
+                </div>
+                <div class="audio-speed">
+                  <label for="speedSelect">السرعة</label>
+                  <select id="speedSelect" class="select">
+                    <option value="0.75">0.75x</option>
+                    <option value="1" selected>1x</option>
+                    <option value="1.25">1.25x</option>
+                    <option value="1.5">1.5x</option>
+                  </select>
+                </div>
+              </div>
+              <div class="audio-controls">
+                <button class="btn btn-primary" id="audioPlayBtn">
+                  <svg id="audioPlayIcon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+                  <span id="audioPlayLabel">شغّل الشرح</span>
+                </button>
+                <button class="icon-btn" id="audioRestartBtn" aria-label="إعادة من البداية" title="إعادة من البداية"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+                <button class="icon-btn" id="audioPrevBtn" aria-label="الفقرة السابقة" title="الفقرة السابقة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5v14"/><path d="M19 5l-9 7 9 7z"/></svg></button>
+                <button class="icon-btn" id="audioNextBtn" aria-label="الفقرة التالية" title="الفقرة التالية"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 5v14"/><path d="M5 5l9 7-9 7z"/></svg></button>
+                <div class="audio-progress-wrap">
+                  <div class="audio-progress-bar" id="audioSeekBar" role="slider" tabindex="0" aria-label="موضع الصوت" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="audio-progress-fill" id="audioProgressFill"></div></div>
+                  <span class="audio-progress-text" id="audioProgressText">0 / 0</span>
+                </div>
+              </div>
+              <div class="darijat-note" id="darijatNote">
+                <span class="note-dot"></span>
+                <span><b>الصوت جاهز:</b> كل درس له ملف صوت حقيقي بصوت "عبدالرحمن" من Darijat محفوظ داخل الموقع — من غير إنترنت أو مفتاح API. النص المكتوب مظلل مع الصوت، وتقدر تضغط على أي فقرة عشان ترجع لها.</span>
+              </div>
+              <div class="transcript" id="transcriptBox" aria-label="النص المكتوب للشرح" aria-live="polite">
+                <div class="transcript-head">
+                  <span>النص المكتوب (Transcript)</span>
+                  <span class="muted small">اضغط على أي فقرة لسماعها</span>
+                </div>
+                <div id="transcriptList" class="transcript-list"></div>
+              </div>
+            </div>
+
+            <div class="card content-card">
+              <h3 class="card-title"><span class="title-icon">📖</span>الشرح خطوة بخطوة</h3>
+              <div class="hook-box" id="lessonHook"></div>
+              <div class="steps-list" id="lessonSections"></div>
+            </div>
+
+            <div class="card content-card">
+              <h3 class="card-title"><span class="title-icon">🪜</span>مثال محلول (ليه الخطوة دي؟)</h3>
+              <div class="worked-steps" id="workedSteps"></div>
+            </div>
+
+            <div class="card content-card">
+              <h3 class="card-title"><span class="title-icon">🌍</span>أمثلة من الواقع</h3>
+              <p class="muted small">شوف إزاي الفكرة بتظهر في مواقف حقيقية حوالك.</p>
+              <div class="real-examples" id="lessonExamples"></div>
+            </div>
+
+            <div class="card content-card">
+              <h3 class="card-title"><span class="title-icon">💡</span>نصائح عملية</h3>
+              <div class="tips-list" id="lessonTips"></div>
+            </div>
+
+            <div class="tab-actions">
+              <button class="btn btn-primary" id="toActivityBtn">يلا نطبّق عمليًا <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+            </div>
+          </div>
+          <!-- ACTIVITY TAB -->
+          <div class="tab-panel" id="tab-activity">
+            <div class="card content-card">
+              <div class="card-title-row">
+                <div>
+                  <p class="eyebrow">🎯 تطبيق عملي</p>
+                  <h3 class="card-title" id="activityTitle">نشاط</h3>
+                  <p class="muted" id="activityInstruction"></p>
+                </div>
+                <div class="activity-score" id="activityScore"></div>
+              </div>
+              <div class="lesson-art" id="activityArt" aria-hidden="true"></div>
+              <div id="activityContainer" class="activity-container"></div>
+              <div id="activityFeedback" class="feedback-box" aria-live="polite"></div>
+              <div class="activity-actions">
+                <button class="btn btn-soft" id="activityResetBtn">إعادة المحاولة</button>
+                <button class="btn btn-ghost" id="activityHintBtn">عايز تلميح؟</button>
+              </div>
+              <div id="activitySuccess" class="success-box" style="display:none"></div>
+            </div>
+            <div class="tab-actions space-between">
+              <button class="btn btn-ghost" id="backToLearnBtn">ارجع للشرح</button>
+              <button class="btn btn-primary" id="toQuizBtn">روح للاختبار</button>
+            </div>
+          </div>
+
+          <!-- QUIZ TAB -->
+          <div class="tab-panel" id="tab-quiz">
+            <div class="card content-card">
+              <div class="card-title-row">
+                <div>
+                  <p class="eyebrow">📝 اختبر فهمك</p>
+                  <h3 class="card-title">اختبار سريع</h3>
+                  <p class="muted">جاوب على الأسئلة وشوف التغذية الراجعة فورًا.</p>
+                </div>
+                <button class="btn btn-soft small-btn" id="quizResetBtn">إعادة</button>
+              </div>
+              <div id="quizContainer" class="quiz-container"></div>
+              <div class="quiz-footer">
+                <button class="btn btn-primary" id="quizSubmitBtn">سلّم الإجابات</button>
+                <div id="quizResult" class="quiz-result" aria-live="polite"></div>
+              </div>
+            </div>
+            <div class="tab-actions space-between">
+              <button class="btn btn-ghost" id="backToActivityBtn">ارجع للتطبيق</button>
+              <button class="btn btn-primary" id="toSummaryBtn">شوف الملخص</button>
+            </div>
+          </div>
+
+          <!-- SUMMARY TAB -->
+          <div class="tab-panel" id="tab-summary">
+            <div class="card content-card">
+              <h3 class="card-title"><span class="title-icon">✨</span>الملخص في 5 نقاط</h3>
+              <ul class="summary-list" id="summaryList"></ul>
+            </div>
+            <div class="two-col">
+              <div class="card content-card">
+                <h3 class="card-title"><span class="title-icon">🧠</span>خريطة ذهنية</h3>
+                <div class="mindmap" id="mindmap"></div>
+              </div>
+              <div class="card content-card">
+                <h3 class="card-title"><span class="title-icon">📚</span>قاموس المصطلحات</h3>
+                <div class="vocab-list" id="vocabList"></div>
+              </div>
+            </div>
+            <div class="card content-card">
+              <h3 class="card-title"><span class="title-icon">🃏</span>بطاقات مراجعة (اضغط على البطاقة)</h3>
+              <div class="flashcards" id="flashcards"></div>
+            </div>
+            <div class="card content-card home-activity">
+              <h3 class="card-title"><span class="title-icon">🏠</span>نشاط إضافي في البيت</h3>
+              <p id="homeActivityText" class="muted"></p>
+            </div>
+            <div class="card content-card completion-card">
+              <div>
+                <h3 class="card-title" style="margin:0">جاهز تقفل الدرس؟</h3>
+                <p class="muted" id="completionHint">خلّص التطبيق والاختبار عشان تجمع نقاط أكتر.</p>
+              </div>
+              <div class="completion-actions">
+                <button class="btn btn-primary" id="completeLessonBtn">إنهاء الدرس ✅</button>
+                <button class="btn btn-soft" id="nextLessonBtn">الدرس التالي</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TESTS PAGE -->
+        <section id="page-tests" class="page">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">الاختبارات</h2>
+              <p class="section-sub">اختبر نفسك في أي درس. اختار الدرس وابدأ.</p>
+            </div>
+          </div>
+          <div class="card content-card">
+            <div class="tests-controls">
+              <label class="field">
+                <span>اختر الدرس</span>
+                <select id="testLessonSelect" class="select"></select>
+              </label>
+              <label class="check-field">
+                <input type="checkbox" id="testTimerToggle" />
+                <span>تفعيل مؤقت (3 دقائق)</span>
+              </label>
+              <div class="timer-display" id="testTimerDisplay">03:00</div>
+              <button class="btn btn-soft small-btn" id="testTimerStart">ابدأ المؤقت</button>
+            </div>
+          </div>
+          <div class="card content-card">
+            <div id="testQuizContainer" class="quiz-container"></div>
+            <div class="quiz-footer">
+              <button class="btn btn-primary" id="testSubmitBtn">سلّم الإجابات</button>
+              <div id="testResult" class="quiz-result"></div>
+            </div>
+          </div>
+        </section>
+        <!-- PROGRESS PAGE -->
+        <section id="page-progress" class="page">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">تقدّمي</h2>
+              <p class="section-sub">شوف إنجازك وخطوتك الجاية.</p>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="card stat-card"><div class="stat-icon">🏆</div><div><div class="stat-num" id="pPoints">0</div><div class="stat-label">النقاط</div></div></div>
+            <div class="card stat-card"><div class="stat-icon">✅</div><div><div class="stat-num" id="pCompleted">0/0</div><div class="stat-label">دروس مكتملة</div></div></div>
+            <div class="card stat-card"><div class="stat-icon">🔥</div><div><div class="stat-num" id="pStreak">0</div><div class="stat-label">سلسلة الأيام</div></div></div>
+            <div class="card stat-card"><div class="stat-icon">🎯</div><div><div class="stat-num" id="pAvg">0%</div><div class="stat-label">متوسط الاختبارات</div></div></div>
+          </div>
+          <div class="card content-card">
+            <div class="progress-head"><h3 class="card-title" style="margin:0">نسبة الإنجاز الكلية</h3><span class="big-percent" id="pPercent">0%</span></div>
+            <div class="big-progress"><div class="big-progress-fill" id="pBar" style="width:0%"></div></div>
+            <p class="muted" id="pMessage" style="margin-top:10px"></p>
+          </div>
+          <div class="two-col">
+            <div class="card content-card">
+              <h3 class="card-title">حالة الدروس</h3>
+              <div id="progressLessons" class="progress-lessons"></div>
+            </div>
+            <div>
+              <div class="card content-card" style="margin-bottom:16px">
+                <h3 class="card-title">الشارات</h3>
+                <div id="badgesGrid" class="badges-grid"></div>
+              </div>
+              <div class="card content-card">
+                <h3 class="card-title">الخطوة الجاية</h3>
+                <div id="nextSteps" class="next-steps"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- HELP PAGE -->
+        <section id="page-help" class="page">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">المساعدة</h2>
+              <p class="section-sub">دليل سريع وإجابات على الأسئلة الشائعة.</p>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="card content-card">
+              <h3 class="card-title">دليل الاستخدام</h3>
+              <div class="guide-list">
+                <div class="guide-item"><span class="guide-num">1</span><div><b>سجّل باسمك</b><p class="muted">اكتب اسمك عشان نحفظ تقدمك ونقاطك على هذا الجهاز.</p></div></div>
+                <div class="guide-item"><span class="guide-num">2</span><div><b>اختر درس</b><p class="muted">ابدأ من الصفحة الرئيسية أو صفحة الدروس.</p></div></div>
+                <div class="guide-item"><span class="guide-num">3</span><div><b>اسمع واقرأ</b><p class="muted">شغّل الشرح الصوتي واتابع النص المظلل.</p></div></div>
+                <div class="guide-item"><span class="guide-num">4</span><div><b>طبّق واختبر</b><p class="muted">حل النشاط والاختبار عشان تثبت الفهم وتجمع نقاط.</p></div></div>
+              </div>
+            </div>
+            <div class="card content-card">
+              <h3 class="card-title">معلومة عن الصوت</h3>
+              <p class="muted" style="line-height:1.9">الشرح الصوتي بصوت "عبدالرحمن" متاح لكل درس (تشغيل/إيقاف/إعادة/سرعة/نص متزامن). الفيديو كمان بيشتغل بنفس الصوت كتعليق صوتي. مفيش أي مفتاح API مطلوب.</p>
+            </div>
+          </div>
+          <div class="card content-card">
+            <h3 class="card-title">أسئلة شائعة</h3>
+            <div class="faq-list" id="faqList"></div>
+          </div>
+          <div class="card content-card">
+            <h3 class="card-title">قاموس المصطلحات العام</h3>
+            <div class="vocab-list" id="globalGlossary"></div>
+          </div>
+        </section>
+
+        <!-- TEACHER PAGE -->
+        <section id="page-teacher" class="page">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">وضع المعلم</p>
+              <h2 class="section-title">لوحة المعلم</h2>
+              <p class="section-sub">متابعة الطلاب المسجلين على هذا الجهاز (محليًا).</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn btn-soft" id="refreshTeacherBtn">تحديث</button>
+              <button class="btn btn-ghost" id="teacherLogoutBtn" style="display:none">تسجيل خروج المعلم</button>
+            </div>
+          </div>
+
+          <div class="card content-card" id="teacherLoginCard">
+            <h3 class="card-title">دخول المعلم</h3>
+            <p class="muted small" style="margin-bottom:14px">هذه الصفحة مخفية عن الطلاب. ادخل بكلمة مرور المعلم.</p>
+            <div class="two-col" style="gap:14px">
+              <label class="field">
+                <span>كلمة مرور المعلم</span>
+                <input id="teacherPassInput" class="input" type="password" placeholder="أدخل كلمة المرور" />
+              </label>
+              <div style="display:flex;align-items:flex-end">
+                <button class="btn btn-primary" id="teacherLoginBtn">دخول</button>
+              </div>
+            </div>
+            <p class="form-error" id="teacherLoginError"></p>
+            <p class="muted small">كلمة المرور الافتراضية: <b>1234</b> (يمكنك تغييرها بعد الدخول).</p>
+          </div>
+
+          <div id="teacherDashboard" style="display:none">
+            <div class="stats-grid">
+              <div class="card stat-card"><div class="stat-icon">👥</div><div><div class="stat-num" id="tStudents">0</div><div class="stat-label">عدد الطلاب</div></div></div>
+              <div class="card stat-card"><div class="stat-icon">📚</div><div><div class="stat-num" id="tLessons">0</div><div class="stat-label">عدد الدروس</div></div></div>
+              <div class="card stat-card"><div class="stat-icon">🔒</div><div><div class="stat-num" style="font-size:1.1rem">محلي</div><div class="stat-label">البيانات على الجهاز</div></div></div>
+            </div>
+
+            <div class="card content-card table-wrap" style="margin-bottom:16px">
+              <table class="data-table">
+                <thead><tr><th>الطالب</th><th>النقاط</th><th>الدروس المكتملة</th><th>متوسط الاختبار</th><th>آخر درس</th><th>سلسلة الأيام</th></tr></thead>
+                <tbody id="teacherTableBody"></tbody>
+              </table>
+              <div id="teacherEmpty" class="empty-state" style="display:none">لسه مفيش طلاب مسجلين على هذا الجهاز.</div>
+            </div>
+
+            <div class="card content-card" style="margin-bottom:16px">
+              <h3 class="card-title">صوت الشرح — جاهز ومحفوظ</h3>
+              <p class="muted small" style="line-height:1.9;margin-bottom:10px">تم توليد صوت <b>عبدالرحمن</b> (عامية مصرية) من موقع <a href="https://tts.darijat.com/#tts-main-card" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700">Darijat TTS</a> لكل درس، وحُفظ كملفات MP3 داخل <code>assets/audio</code>. الموقع بيستخدمه مباشرة من غير مفتاح API أو اتصال إنترنت.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="btn btn-soft small-btn" id="testVoiceBtn">🔊 تجربة صوت عبدالرحمن</button>
+                <span class="pill success">57 ملف صوت جاهز</span>
+              </div>
+            </div>
+
+            <div class="card content-card" style="margin-bottom:16px">
+              <h3 class="card-title">تسجيل صوت بديل — خاص بالمعلم</h3>
+              <p class="muted small" style="margin-bottom:12px">لو حابب تستبدل صوت أي درس بتسجيلك أنت، سجّل الشرح كامل واحفظه على هذا الجهاز. الصوت المحفوظ هيشتغل بدل ملف Darijat للدرس ده.</p>
+              <div class="two-col" style="gap:14px;align-items:end">
+                <label class="field">
+                  <span>اختر الدرس</span>
+                  <select id="recLessonSelect" class="select"></select>
+                </label>
+                <label class="field">
+                  <span>الشرح</span>
+                  <select id="recSegmentSelect" class="select"><option value="0">الشرح كامل</option></select>
+                </label>
+              </div>
+              <div class="card" style="padding:14px;margin-top:12px;background:var(--bg-soft-2);border:1px solid var(--border);box-shadow:none">
+                <div class="muted small" style="margin-bottom:6px">نص الشرح (اقرأه أثناء التسجيل):</div>
+                <div id="recSegmentText" style="line-height:1.9;font-weight:600"></div>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+                <button class="btn btn-primary small-btn" id="recStartBtn">بدء التسجيل</button>
+                <button class="btn btn-ghost small-btn" id="recStopBtn" disabled>إيقاف</button>
+                <button class="btn btn-soft small-btn" id="recPlayBtn" disabled>تشغيل التسجيل</button>
+                <button class="btn btn-primary small-btn" id="recSaveBtn" disabled>حفظ على الجهاز</button>
+                <button class="btn btn-ghost small-btn" id="recDeleteBtn">حذف التسجيل المحفوظ</button>
+              </div>
+              <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                <span id="recStatus" class="muted small">جاهز للتسجيل.</span>
+                <span id="recSavedBadge" class="pill">غير محفوظ</span>
+              </div>
+              <p class="muted small" style="margin-top:10px">ملاحظة: التسجيل يحتاج إذن الميكروفون. الصوت المولّد من Darijat هو الافتراضي، وهذا التسجيل اختياري للاستخدام الشخصي.</p>
+            </div>
+
+            <div class="card content-card">
+              <h3 class="card-title">تغيير كلمة مرور المعلم</h3>
+              <div class="two-col" style="gap:14px">
+                <label class="field">
+                  <span>كلمة المرور الحالية</span>
+                  <input id="teacherOldPass" class="input" type="password" />
+                </label>
+                <label class="field">
+                  <span>كلمة المرور الجديدة</span>
+                  <input id="teacherNewPass" class="input" type="password" />
+                </label>
+              </div>
+              <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                <button class="btn btn-primary small-btn" id="teacherChangePassBtn">حفظ كلمة المرور</button>
+                <span id="teacherPassMsg" class="muted small"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>© 2026 رحلتي الرقمية — الحاسب وتكنولوجيا المعلومات للصف الأول الثانوي. <span class="muted">نسخة تعليمية تجريبية.</span></p>
+        <p style="margin-top:8px;color:var(--muted)">إشراف المعلم: <b style="color:var(--text)">عبدالرحمن</b></p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal login-modal">
+      <div class="login-visual" aria-hidden="true">
+        <div class="login-visual-inner">
+          <div class="big-emoji">💻</div>
+          <h2>رحلتي الرقمية</h2>
+          <p>افهم الدرس، اسمع الشرح، وطبّق بإيدك.</p>
+          <ul class="login-features">
+            <li><span>🎧</span> شرح صوتي ونص مكتوب</li>
+            <li><span>🎯</span> تطبيق عملي على كل درس</li>
+            <li><span>⭐</span> نقاط وشارات وتقدّم محفوظ</li>
+          </ul>
+        </div>
+      </div>
+      <div class="login-form-wrap">
+        <p class="eyebrow">أهلًا بيك 👋</p>
+        <h2 id="loginTitle" class="login-title">سجّل باسمك وابدأ</h2>
+        <p class="muted" style="margin-bottom:18px">اكتب اسمك عشان نعملك ملف تعلّم ونحفظ تقدمك على هذا الجهاز.</p>
+        <label class="field">
+          <span>اسم الطالب</span>
+          <input id="loginName" class="input" type="text" placeholder="مثال: أحمد محمد" maxlength="40" autocomplete="name" />
+        </label>
+        <p class="form-error" id="loginError" role="alert"></p>
+        <button class="btn btn-primary btn-full" id="loginBtn">ابدأ رحلتي 🚀</button>
+        <div class="existing-students" id="existingStudents"></div>
+        <p class="muted small" style="margin-top:14px">ملاحظة: لو الاسم موجود قبل كده، هتكمّل من نفس تقدمك.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/lessons.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

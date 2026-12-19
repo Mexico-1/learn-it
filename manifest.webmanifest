@@ -1,0 +1,12 @@
+﻿{
+  "name": "رحلتي الرقمية",
+  "short_name": "رحلتي الرقمية",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f8f6",
+  "theme_color": "#0f766e",
+  "lang": "ar",
+  "dir": "rtl",
+  "description": "منصة تفاعلية لتعلم الحاسب وتكنولوجيا المعلومات للصف الأول الثانوي",
+  "icons": []
+}
